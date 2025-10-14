@@ -7,6 +7,9 @@ import com.gabrielferreira.dynamic_workflow_engine.core.annotations.WorkflowStep
 @WorkflowStepHandler(workflow = "exampleWorkflow", order = 1)
 public class ExampleStep implements WorkflowStep {
 
+    //@Autowired
+    //private SomeService svc;
+
     @Override
     public void execute(WorkflowContext context) {
         System.out.println("Step executado com sucesso!");
