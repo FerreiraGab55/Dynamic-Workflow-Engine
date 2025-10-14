@@ -3,6 +3,7 @@ package com.gabrielferreira.dynamic_workflow_engine.api;
 import com.gabrielferreira.dynamic_workflow_engine.core.WorkflowContext;
 import com.gabrielferreira.dynamic_workflow_engine.core.WorkflowEngine;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -14,10 +15,10 @@ public class WorkflowController {
         this.engine = engine;
     }
 
-    @GetMapping("/run")
-    public String runWorkflow() {
+    @GetMapping("/run/{step}")
+    public String runWorkflow(@PathVariable String step) {
         WorkflowContext context = new WorkflowContext();
-        engine.execute("exampleWorkflow", context);
-        return "Workflow executado! " + context.get("message");
+        engine.execute(step);
+        return step + " executed!";
     }
 }

@@ -22,7 +22,7 @@ public class StepDiscoveryService {
         Map<String, Object> beans = applicationContext.getBeansWithAnnotation(WorkflowStepHandler.class);
 
         return beans.values().stream()
-                .filter(b -> b.getClass().getAnnotation(WorkflowStepHandler.class).workflow().equals(workflowName))
+                .filter(b -> b.getClass().getAnnotation(WorkflowStepHandler.class).name().equals(workflowName))
                 .sorted(Comparator.comparingInt(b -> b.getClass().getAnnotation(WorkflowStepHandler.class).order()))
                 .map(b -> (WorkflowStep) b)
                 .collect(Collectors.toList());

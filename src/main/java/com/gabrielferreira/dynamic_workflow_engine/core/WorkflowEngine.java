@@ -13,13 +13,13 @@ public class WorkflowEngine {
         this.discoveryService = discoveryService;
     }
 
-    public void execute(String workflowName, WorkflowContext context) {
+    public void execute(String workflowName) {
         System.out.println("Executando workflow: " + workflowName);
         List<WorkflowStep> steps = discoveryService.discoverSteps(workflowName);
 
         for (WorkflowStep step : steps) {
             System.out.println("Executando step: " + step.getClass().getSimpleName());
-            step.execute(context);
+            step.execute();
         }
         System.out.println("Workflow finalizado!");
     }

@@ -8,6 +8,6 @@ import java.lang.annotation.*;
 @Documented
 @Component
 public @interface WorkflowStepHandler {
-    String workflow();
+    String name();
     int order();
 }
