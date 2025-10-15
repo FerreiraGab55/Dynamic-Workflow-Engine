@@ -1,21 +1,29 @@
 package com.gabrielferreira.dynamic_workflow_engine.core;
 
+import com.gabrielferreira.dynamic_workflow_engine.domain.model.WorkflowContextEntity;
+import lombok.AllArgsConstructor;
+
 import java.util.HashMap;
 import java.util.Map;
 
+@AllArgsConstructor
 public class WorkflowContext {
 
-    private final Map<String, Object> data = new HashMap<>();
+    private WorkflowContextEntity entity;
 
-    public void put(String key, Object value) {
-        data.put(key, value);
+    public void put(String key, String value) {
+        this.entity.put(key, value);
     }
 
-    public Object get(String key) {
-        return data.get(key);
+    public String get(String key) {
+        return entity.get(key);
     }
 
-    public Map<String, Object> getAll() {
-        return data;
+    public Map<String, String> getAll() {
+        return entity.getData();
+    }
+
+    public String getWorkflowInstanceId() {
+        return entity.getWorkflowInstanceId();
     }
 }

@@ -1,5 +1,5 @@
 package com.gabrielferreira.dynamic_workflow_engine.core;
 
 public interface WorkflowStep {
-    void execute();
+    void execute(WorkflowContext context);
 }

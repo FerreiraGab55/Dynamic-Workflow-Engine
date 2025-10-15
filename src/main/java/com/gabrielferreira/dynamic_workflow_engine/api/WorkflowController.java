@@ -17,8 +17,7 @@ public class WorkflowController {
 
     @GetMapping("/run/{step}")
     public String runWorkflow(@PathVariable String step) {
-        WorkflowContext context = new WorkflowContext();
-        engine.execute(step);
-        return step + " executed!";
+        String workflowInstanceIdGenerated = engine.startWorkflow(step);
+        return "100% Executed the id "+ workflowInstanceIdGenerated +"!";
     }
 }

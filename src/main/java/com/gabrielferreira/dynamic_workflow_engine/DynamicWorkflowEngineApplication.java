@@ -9,5 +9,4 @@ public class DynamicWorkflowEngineApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(DynamicWorkflowEngineApplication.class, args);
 	}
-
 }
